@@ -1,6 +1,6 @@
 // Cache local pour fonctionner hors ligne, et réception du « Partager » d'Android.
 // Le texte partagé est intercepté ici, sur l'appareil : il n'est jamais envoyé à un serveur.
-const CACHE = 'anti-arnaque-v8';
+const CACHE = 'anti-arnaque-v9';
 const INBOX = 'anti-arnaque-partage';
 const FILES = ['./', './index.html', './scam-checks.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); });

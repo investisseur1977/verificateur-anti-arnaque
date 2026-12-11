@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// Signe regles.json avec la clé privée MailShield. Node 18 ou plus, aucune dépendance.
+// Signe regles.json avec la clé privée Pas Dupe. Node 18 ou plus, aucune dépendance.
 //
 //   node outils/signer-regles.js cle <dossier hors du dépôt>
 //       Crée la paire de clés UNE SEULE FOIS. La clé privée est écrite dans ce dossier,

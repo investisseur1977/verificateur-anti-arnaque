@@ -1,4 +1,4 @@
-# Extension MailShield (version de test 0.12)
+# Extension Pas Dupe : l’anti-arnaque de vos mails et messages
 
 Ce qu'elle fait, sans connexion Google et sans rien envoyer :
 
@@ -6,7 +6,7 @@ Ce qu'elle fait, sans connexion Google et sans rien envoyer :
 - **Zones à risque** (si Danger ou Prudence) : adresse de l'expéditeur et liens piégés encadrés, phrases pièges surlignées. Une bulle explique chaque zone au passage de la souris.
 - **Chaque lien** : au survol, une bulle indique où il mène vraiment.
 - **Faux sites** : une page rouge s'affiche avant d'entrer sur un site qui imite un organisme (désactivable dans le menu de l'extension).
-- **Clic droit** sur un lien ou un texte : « Vérifier avec MailShield ».
+- **Clic droit** sur un lien ou un texte : « Vérifier avec Pas Dupe ».
 
 ## Installer sur Chrome (ou Edge, Brave)
 

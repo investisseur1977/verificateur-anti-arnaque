@@ -1,4 +1,4 @@
-# Vérificateur « Est-ce une arnaque ? » (prototype, 1er décembre 2026)
+# Pas Dupe : l’anti-arnaque de vos mails et messages (vérificateur web, prototype du 1er décembre 2026)
 
 Page web qui vérifie, sur l'appareil et sans rien envoyer :
 

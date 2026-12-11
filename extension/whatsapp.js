@@ -1,6 +1,6 @@
 'use strict';
 /*
- * MailShield dans WhatsApp Web. Lit les messages affichés à l'écran, sur cet ordinateur
+ * Pas Dupe dans WhatsApp Web. Lit les messages affichés à l'écran, sur cet ordinateur
  * (rien n'est envoyé). N'analyse que les conversations avec un numéro inconnu (non enregistré).
  * - une étiquette sous chaque message reçu (rouge, orange, ou petite coche verte) ;
  * - un bandeau en haut de la conversation si l'ensemble ressemble à une arnaque.
@@ -73,7 +73,7 @@
     st.textContent = '.t{display:inline-flex;gap:5px;align-items:center;border-radius:99px;padding:2px 10px;font:700 12px/1.6 system-ui,"Segoe UI",Arial,sans-serif;color:#fff;cursor:help}.ok{background:#e7f6ec;color:#1f7a4a;font-weight:600;padding:0 8px}';
     sh.appendChild(st);
     var t;
-    if (res.level === 'aucun') { t = el('span', '✓', 't ok'); t.title = 'MailShield : aucun signal dans ce message. Restez attentif : aucun outil ne voit tout.'; }
+    if (res.level === 'aucun') { t = el('span', '✓', 't ok'); t.title = 'Pas Dupe : aucun signal dans ce message. Restez attentif : aucun outil ne voit tout.'; }
     else {
       var first = res.signals.slice().sort(function (a, b) { return b.points - a.points; })[0];
       t = el('span', '⚠ ' + (res.level === 'danger' ? 'Danger : arnaque probable' : 'Prudence') + (first && CHIP[first.id] ? ' · ' + CHIP[first.id] : ''), 't');

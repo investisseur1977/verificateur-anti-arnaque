@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "MailShield – anti-arnaque",
-  "version": "0.17.8",
+  "name": "Pas Dupe : anti-arnaque mails et messages",
+  "version": "0.18.0",
   "description": "Repère les arnaques dans Gmail, Outlook et WhatsApp Web, montre les pièges, alerte avant un faux site. Analyse sur votre ordinateur.",
   "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
   "permissions": ["storage", "webNavigation", "contextMenus", "alarms"],
@@ -11,6 +11,6 @@
     { "matches": ["https://mail.google.com/*", "https://outlook.live.com/*", "https://outlook.office.com/*", "https://outlook.office365.com/*"], "js": ["engine.js", "scam-checks.js", "analyse.js", "lecons.js", "webmail.js"], "run_at": "document_idle" },
     { "matches": ["https://web.whatsapp.com/*"], "js": ["scam-checks.js", "lecons.js", "whatsapp.js"], "run_at": "document_idle" }
   ],
-  "action": { "default_title": "MailShield", "default_popup": "popup.html", "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png" } },
+  "action": { "default_title": "Pas Dupe", "default_popup": "popup.html", "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png" } },
   "browser_specific_settings": { "gecko": { "id": "mailshield-anti-arnaque@investisseur1977.github.io", "strict_min_version": "121.0", "data_collection_permissions": { "required": ["none"] } } }
 }

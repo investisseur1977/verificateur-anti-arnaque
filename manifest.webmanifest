@@ -1,6 +1,6 @@
 {
-  "name": "Est-ce une arnaque ?",
-  "short_name": "Anti-arnaque",
+  "name": "Pas Dupe : est-ce une arnaque ?",
+  "short_name": "Pas Dupe",
   "description": "Vérifiez un SMS, un lien ou un appel suspect, sans rien envoyer.",
   "lang": "fr",
   "id": "./",

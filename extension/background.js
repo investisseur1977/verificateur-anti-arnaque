@@ -29,7 +29,7 @@ function updateRules() {
         return api.storage.local.set({ rules: data, rulesCheckedAt: new Date().toISOString() });
       });
     });
-  }).catch(function (e) { console.warn('MailShield : listes non mises à jour', e.message); });
+  }).catch(function (e) { console.warn('Pas Dupe : listes non mises à jour', e.message); });
 }
 loadStoredRules();
 if (api.alarms) {
@@ -67,8 +67,8 @@ api.runtime.onInstalled.addListener(function () {
   updateRules();
   api.storage.local.get('siteAlerts').then(function (o) { if (o.siteAlerts === undefined) api.storage.local.set({ siteAlerts: true }); });
   api.contextMenus.removeAll(function () {
-    api.contextMenus.create({ id: 'ms-link', title: 'Vérifier ce lien avec MailShield', contexts: ['link'] });
-    api.contextMenus.create({ id: 'ms-text', title: 'Vérifier ce texte avec MailShield', contexts: ['selection'] });
+    api.contextMenus.create({ id: 'ms-link', title: 'Vérifier ce lien avec Pas Dupe', contexts: ['link'] });
+    api.contextMenus.create({ id: 'ms-text', title: 'Vérifier ce texte avec Pas Dupe', contexts: ['selection'] });
   });
 });
 

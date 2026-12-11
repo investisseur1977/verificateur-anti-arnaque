@@ -1,6 +1,6 @@
 'use strict';
 /*
- * MailShield dans Gmail et Outlook.com : lit le mail ouvert directement dans la page (aucune connexion Google,
+ * Pas Dupe dans Gmail et Outlook.com : lit le mail ouvert directement dans la page (aucune connexion Google,
  * aucun envoi), affiche un bandeau au-dessus du mail, un panneau détaillé à la demande,
  * surligne les zones à risque et explique chaque lien au survol.
  */
@@ -71,7 +71,7 @@
   ].join('\n');
   var tip = el('div', null, 'tip');
   var panel = el('div', null, 'panel');
-  panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Détail MailShield');
+  panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Détail Pas Dupe');
   var dim = el('div', null, 'dim'), tb = el('div', null, 'tb');
   var cursor = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   cursor.setAttribute('class', 'cursor'); cursor.setAttribute('viewBox', '0 0 24 24');
@@ -267,7 +267,7 @@
       b.appendChild(light);
     }
     var t = el('div', null, 't');
-    var title = el('b', lv === 'danger' ? (known ? 'Danger, même si vous connaissez cet expéditeur' : 'Danger : arnaque probable') : lv === 'prudence' ? 'Prudence : signes suspects' : (known ? '🛡 Expéditeur que vous connaissez' : '🛡 MailShield : aucun signal détecté'));
+    var title = el('b', lv === 'danger' ? (known ? 'Danger, même si vous connaissez cet expéditeur' : 'Danger : arnaque probable') : lv === 'prudence' ? 'Prudence : signes suspects' : (known ? '🛡 Expéditeur que vous connaissez' : '🛡 Pas Dupe : aucun signal détecté'));
     title.style.color = COLORS[lv];
     t.appendChild(title);
     var dangerQuiz = lv === 'danger' && settings.judge && !judged[msg.key];
@@ -361,14 +361,14 @@
       var hosts = A.linkHosts(msg.links);
       ul.appendChild(el('li', 'Sites liés : ' + (hosts.length ? hosts.slice(0, 6).join(', ') + (hosts.length > 6 ? ' et ' + (hosts.length - 6) + ' autre(s)' : '') : 'aucun')));
       box.appendChild(ul);
-      box.appendChild(el('div', 'Le texte du mail, votre adresse et les pièces jointes ne partent pas. MailShield ne conserve rien.'));
+      box.appendChild(el('div', 'Le texte du mail, votre adresse et les pièces jointes ne partent pas. Pas Dupe ne conserve rien.'));
       buttons('Envoyer pour avis', function () { sendAI(1); }, true);
       return box;
     }
     if (st.step === 'consent2') {
       var len = A.masquer(String(msg.text || '').slice(0, 12000)).slice(0, 8000).length;
       box.appendChild(el('div', 'Envoyer aussi le texte du mail pour une analyse complète ?', 'h'));
-      box.appendChild(el('div', 'Le texte (environ ' + len + ' caractères) part en plus de l’en-tête. Les numéros de carte, IBAN, téléphones, adresses mail et codes sont masqués avant l’envoi. Votre adresse et les pièces jointes ne partent pas. MailShield ne conserve pas le texte.'));
+      box.appendChild(el('div', 'Le texte (environ ' + len + ' caractères) part en plus de l’en-tête. Les numéros de carte, IBAN, téléphones, adresses mail et codes sont masqués avant l’envoi. Votre adresse et les pièces jointes ne partent pas. Pas Dupe ne conserve pas le texte.'));
       var det = el('details'); det.appendChild(el('summary', 'Voir exactement le texte envoyé'));
       det.appendChild(el('pre', aiPayload(2, msg, report).texte)); box.appendChild(det);
       buttons('Envoyer le texte', function () { sendAI(2); }, false);
@@ -463,7 +463,7 @@
 
   function renderPanel(report, msg) {
     panel.replaceChildren();
-    var head = el('div', null, 'ph'); head.appendChild(el('span', '🛡 MailShield'));
+    var head = el('div', null, 'ph'); head.appendChild(el('span', '🛡 Pas Dupe'));
     var modes = el('div', null, 'modes');
     [['simple', 'Simple'], ['detail', 'Détaillé']].forEach(function (m) {
       var bt = el('button', m[1], settings.mode === m[0] ? 'on' : '');
@@ -536,11 +536,11 @@
     }
     var ask = el('button', 'Demander l’avis d’un proche', 'btn');
     ask.addEventListener('click', function () {
-      var body = 'Bonjour, j’ai reçu ce mail. Peux-tu regarder avant que je fasse quoi que ce soit ?\n\nDe : ' + (msg.fromName || '') + ' <' + (msg.fromEmail || '') + '>\nObjet : ' + (msg.subject || '') + '\n\nAvis de MailShield : ' + report.label + (report.chips.length ? ' (' + report.chips.join(', ') + ')' : '');
+      var body = 'Bonjour, j’ai reçu ce mail. Peux-tu regarder avant que je fasse quoi que ce soit ?\n\nDe : ' + (msg.fromName || '') + ' <' + (msg.fromEmail || '') + '>\nObjet : ' + (msg.subject || '') + '\n\nAvis de Pas Dupe : ' + report.label + (report.chips.length ? ' (' + report.chips.join(', ') + ')' : '');
       window.open('mailto:?subject=' + encodeURIComponent('Peux-tu vérifier ce mail ?') + '&body=' + encodeURIComponent(body));
     });
     pc.appendChild(ask);
-    pc.appendChild(para('div', 'Analyse faite sur votre ordinateur : le contenu du mail n’est envoyé nulle part. MailShield repère des indices connus d’hameçonnage, il ne garantit rien. Les mots soulignés en pointillés sont expliqués au survol.', 'note'));
+    pc.appendChild(para('div', 'Analyse faite sur votre ordinateur : le contenu du mail n’est envoyé nulle part. Pas Dupe repère des indices connus d’hameçonnage, il ne garantit rien. Les mots soulignés en pointillés sont expliqués au survol.', 'note'));
     panel.appendChild(pc);
   }
 

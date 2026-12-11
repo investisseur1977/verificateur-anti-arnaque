@@ -1,4 +1,4 @@
-# MailShield : serveur « avis de l'IA »
+# Pas Dupe : serveur « avis de l'IA »
 
 Petite fonction en ligne qui reçoit, **après accord de la personne**, l'en-tête d'un mail orange (niveau 1) ou l'en-tête plus le texte masqué (niveau 2), demande un avis à Claude Haiku 5.5 et renvoie un verdict court. Elle n'enregistre ni le mail, ni les liens, ni l'adresse IP.
 
