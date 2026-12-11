@@ -1,0 +1,12 @@
+{
+  "format": "mailshield-regles-1",
+  "version": 1,
+  "date": "2026-12-04",
+  "note": "Listes publiques utilisées par MailShield. Elles ne peuvent qu'ajouter des alertes. Aucune donnée n'est envoyée pour les télécharger.",
+  "blockedDomains": [
+    "ms-test-arnaque.example"
+  ],
+  "phrases": [
+    { "text": "ms test formule arnaque", "motif": "test" }
+  ]
+}

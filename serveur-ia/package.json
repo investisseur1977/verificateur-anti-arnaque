@@ -1,0 +1,14 @@
+{
+  "name": "mailshield-serveur-ia",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MailShield : fonction serveur « avis de l'IA » (Scaleway Serverless Functions, Node 22)",
+  "main": "handler.js",
+  "scripts": {
+    "test": "node tests/test_handler.js",
+    "local": "node dev-server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0"
+  }
+}

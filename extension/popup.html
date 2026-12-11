@@ -1,0 +1,24 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>
+body{margin:0;width:340px;font:16px/1.45 system-ui,"Segoe UI",Roboto,Arial,sans-serif;color:#1f2937}
+header{background:#0f2b4d;color:#fff;padding:12px 14px;font-weight:700;font-size:17px}
+main{padding:12px 14px}p{margin:.3em 0 .8em}
+label{display:flex;gap:10px;align-items:flex-start;margin:10px 0;cursor:pointer}input{width:18px;height:18px;margin-top:1px}
+.trow{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #eef2f7;padding:4px 0;font-size:15px;word-break:break-all}.trow button{width:auto;margin:0;padding:0 6px;background:none;color:#c0262d;font-size:16px}
+.stat{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:8px 10px;font-size:15px;margin:6px 0}.seg{display:flex;gap:4px;margin:4px 0 8px}.seg button{margin:0;background:#e2e8f0;color:#1f2937;padding:8px;font-size:15px}.seg button.on{background:#1d4ed8;color:#fff}
+button{width:100%;padding:10px;border:0;border-radius:10px;background:#1d4ed8;color:#fff;font-weight:700;font-size:16px;cursor:pointer;margin-top:6px}
+small{display:block;color:#64748b;margin-top:10px;font-size:15px}
+</style></head><body>
+<header>🛡 MailShield</header>
+<main>
+<p>Ouvrez un mail dans Gmail ou Outlook : le verdict s'affiche au-dessus du message. Dans WhatsApp Web, les messages d'un numéro inconnu sont vérifiés. Passez la souris sur un lien pour voir où il mène vraiment.</p>
+<label><input type="checkbox" id="sites"> <span>M'alerter avant d'entrer sur un site qui ressemble à une arnaque</span></label>
+<label><input type="checkbox" id="judge"> <span>Mode entraînement : « À vous de juger » avant de voir notre avis</span></label>
+<div class="stat" id="stat" hidden></div>
+<div style="font-size:15px;color:#475569">Explications :</div>
+<div class="seg"><button data-m="simple">Simple</button><button data-m="detail">Détaillé</button></div>
+<button id="open">Vérifier un SMS, un lien ou un appel</button>
+<div id="trustBox" hidden><div style="font-weight:700;margin-top:10px">Expéditeurs que vous connaissez (<span id="tn"></span>)</div><div id="tl"></div><small>Gardés sur cet ordinateur seulement. Les alertes graves restent affichées pour eux.</small></div>
+<div id="aiBox" hidden style="margin-top:10px;font-size:15px;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:10px;padding:8px 10px">✨ Avis de l’IA : l’en-tête des mails part sans vous redemander votre accord.<button id="aiOff" style="background:#6d28d9;padding:6px;font-size:15px">Me redemander à chaque fois</button></div>
+<small id="rules"></small>
+<small>Clic droit sur un lien ou un texte : « Vérifier avec MailShield ».<br>Tout est analysé sur cet ordinateur. Rien n'est envoyé sans votre accord.</small>
+</main><script src="lecons.js"></script><script src="popup.js"></script></body></html>

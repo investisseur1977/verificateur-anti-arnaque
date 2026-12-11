@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Est-ce une arnaque ?</title>
+<meta name="description" content="Vérifiez un SMS, un lien ou un appel suspect. Tout se passe sur votre appareil : rien n'est envoyé.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#1d4ed8">
+<style>
+  :root{--bg:#f7f7f5;--card:#fff;--ink:#1a1a1a;--muted:#555;--line:#d6d6d0;--accent:#1d4ed8;--accent-ink:#fff;
+        --danger:#b42318;--danger-bg:#fdecea;--warn:#8a5a00;--warn-bg:#fff4d6;--ok:#1f6f43;--ok-bg:#e7f5ec}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121212;--card:#1d1d1d;--ink:#f1f1f1;--muted:#b5b5b5;--line:#3a3a3a;--accent:#7aa2ff;--accent-ink:#0b0b0b;
+        --danger:#ff8a80;--danger-bg:#3a1714;--warn:#ffd27a;--warn-bg:#3a2c0d;--ok:#7fd6a3;--ok-bg:#12301f}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+  h1{font-size:1.6rem;margin:.2em 0}
+  .lead{color:var(--muted);margin:0 0 1.2em}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+  .tabs button{font:inherit;font-weight:600;padding:14px 6px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;cursor:pointer}
+  .tabs button[aria-selected="true"]{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  label{display:block;font-weight:600;margin-bottom:8px}
+  textarea,input[type=text]{width:100%;font:inherit;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+  textarea{min-height:140px;resize:vertical}
+  .paste{margin-bottom:10px;width:100%;font:inherit;font-weight:700;padding:14px;border:2px solid var(--accent);border-radius:12px;background:var(--card);color:var(--accent);cursor:pointer}
+  .tip{font-size:.9rem;color:var(--muted);margin:10px 0 0}
+  .go{margin-top:14px;width:100%;font:inherit;font-weight:700;padding:16px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+  .q{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:0}
+  .q input{width:26px;height:26px;flex:none;margin-top:2px}
+  .q label{font-weight:400;margin:0}
+  .sub{font-weight:700;margin:16px 0 4px;color:var(--muted);font-size:.9rem;text-transform:uppercase;letter-spacing:.04em}
+  #result{margin-top:18px}
+  .verdict{border-radius:14px;padding:18px;border:2px solid}
+  .verdict h2{margin:0 0 6px;font-size:1.5rem}
+  .danger{background:var(--danger-bg);border-color:var(--danger);color:var(--ink)} .danger h2{color:var(--danger)}
+  .prudence{background:var(--warn-bg);border-color:var(--warn)} .prudence h2{color:var(--warn)}
+  .aucun{background:var(--ok-bg);border-color:var(--ok)} .aucun h2{color:var(--ok)}
+  .verdict ul,.verdict ol{padding-left:1.2em;margin:.4em 0}
+  .verdict li{margin:.3em 0}
+  .share{margin-top:12px;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;width:100%}
+  .err{color:var(--danger);font-weight:600}
+  footer{margin-top:28px;color:var(--muted);font-size:.9rem}
+  .rules{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .rules h2{font-size:1.15rem;margin:0 0 8px}
+  .rules li{margin:.35em 0}
+</style>
+</head>
+<body>
+<main>
+  <h1>Est-ce une arnaque ?</h1>
+  <p class="lead">Vérifiez un message, un lien ou un appel. Tout se passe sur votre appareil : rien n'est envoyé.</p>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-msg" aria-controls="p-msg" aria-selected="true">Un message</button>
+    <button role="tab" id="t-url" aria-controls="p-url" aria-selected="false">Un lien</button>
+    <button role="tab" id="t-call" aria-controls="p-call" aria-selected="false">Un appel</button>
+  </div>
+
+  <section class="panel" id="p-msg" role="tabpanel" aria-labelledby="t-msg">
+    <button class="paste" data-paste="msg">Coller et vérifier</button>
+    <label for="msg">Collez le SMS, le mail ou le message WhatsApp reçu</label>
+    <textarea id="msg" placeholder="Exemple : Votre colis est en attente, réglez 1,99 € de frais..."></textarea>
+    <button class="go" data-run="msg">Vérifier ce message</button>
+    <p class="tip">Plus rapide sur Android : installez l'outil (menu du navigateur, « Ajouter à l'écran d'accueil » ou « Installer »), puis, depuis un SMS ou un mail, appuyez sur « Partager » et choisissez « Anti-arnaque ».</p>
+  </section>
+
+  <section class="panel" id="p-url" role="tabpanel" aria-labelledby="t-url" hidden>
+    <button class="paste" data-paste="url">Coller et vérifier</button>
+    <label for="url">Collez l'adresse du site ou du lien</label>
+    <input type="text" id="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://...">
+    <button class="go" data-run="url">Vérifier ce lien</button>
+  </section>
+
+  <section class="panel" id="p-call" role="tabpanel" aria-labelledby="t-call" hidden>
+    <p style="margin-top:0">Cochez ce qui s'est passé pendant l'appel. On n'écoute rien : seules vos réponses comptent.</p>
+    <div id="call-questions"></div>
+    <div class="sub">Pour information</div>
+    <div id="call-context"></div>
+    <button class="go" data-run="call">Analyser cet appel</button>
+  </section>
+
+  <div id="result" aria-live="polite"></div>
+
+  <section class="rules">
+    <h2>Les 5 règles d'or</h2>
+    <ol>
+      <li>Votre banque ne vous demande <strong>jamais</strong> de valider une opération, de donner un code ou de déplacer votre argent par téléphone.</li>
+      <li>Un numéro affiché peut être falsifié. En cas de doute, raccrochez et rappelez le numéro que vous connaissez.</li>
+      <li>Ne payez jamais une amende, un colis ou des frais depuis un lien reçu par SMS.</li>
+      <li>L'urgence et le secret sont les armes des escrocs. Prenez le temps, parlez-en à un proche.</li>
+      <li>Victime ou doute ? <strong>17Cyber</strong> (17cyber.gouv.fr) vous aide gratuitement. SMS frauduleux : transférez-le au <strong>33700</strong>.</li>
+    </ol>
+  </section>
+
+  <footer>
+    Cet outil repère des indices connus. Il ne garantit pas qu'un message ou un site est fiable, et il ne remplace pas votre banque ni les services officiels.
+  </footer>
+</main>
+
+<script src="scam-checks.js"></script>
+<script>
+(function () {
+  'use strict';
+  var S = window.MSScam;
+  // Listes d'arnaques signalées, téléchargées depuis ce même site (rien n'est envoyé).
+  // La liste n'est utilisée que si sa signature est valide et qu'elle n'est pas plus ancienne que la dernière vue ici.
+  try {
+    var seen = +(localStorage.getItem('ms-regles-version') || 0);
+    fetch('regles.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      return S.verifyRules(d, seen - 1).then(function (ok) { if (!ok) return; S.applyRules(d); try { localStorage.setItem('ms-regles-version', String(d.version)); } catch (e) {} });
+    }).catch(function () {});
+  } catch (e) {}
+  var $ = function (id) { return document.getElementById(id); };
+
+  // Onglets
+  var tabs = ['msg', 'url', 'call'];
+  tabs.forEach(function (k) {
+    $('t-' + k).addEventListener('click', function () {
+      tabs.forEach(function (o) {
+        $('t-' + o).setAttribute('aria-selected', String(o === k));
+        $('p-' + o).hidden = o !== k;
+      });
+      $('result').textContent = '';
+    });
+  });
+
+  // Questions d'appel (construites sans innerHTML)
+  function addQuestions(list, host) {
+    list.forEach(function (q) {
+      var row = document.createElement('div'); row.className = 'q';
+      var cb = document.createElement('input'); cb.type = 'checkbox'; cb.id = 'c-' + q.id; cb.dataset.id = q.id;
+      var lb = document.createElement('label'); lb.htmlFor = cb.id; lb.textContent = q.q;
+      row.appendChild(cb); row.appendChild(lb); host.appendChild(row);
+    });
+  }
+  addQuestions(S.CALL_QUESTIONS, $('call-questions'));
+  addQuestions(S.CALL_CONTEXT, $('call-context'));
+
+  function el(tag, text, cls) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
+
+  function render(r, sharedText) {
+    var out = $('result'); out.textContent = '';
+    if (!r.ok) { out.appendChild(el('p', r.error, 'err')); return; }
+    var box = el('div', '', 'verdict ' + r.level);
+    box.appendChild(el('h2', r.label));
+    if (r.signals.length) {
+      box.appendChild(el('p', r.level === 'danger' ? 'Ce que nous avons repéré :' : 'Points à vérifier :'));
+      var ul = el('ul'); r.signals.forEach(function (s) { ul.appendChild(el('li', s.reason)); }); box.appendChild(ul);
+    }
+    if (r.note) box.appendChild(el('p', r.note));
+    var acts = S.actionsFor(r);
+    if (acts.length) {
+      box.appendChild(el('p', 'Que faire maintenant :'));
+      var ol = el('ol'); acts.forEach(function (a) { ol.appendChild(el('li', a)); }); box.appendChild(ol);
+    }
+    if (sharedText) {
+      var b = el('button', 'Demander l’avis d’un proche', 'share');
+      b.addEventListener('click', function () { askRelative(sharedText, r.label); });
+      box.appendChild(b);
+    }
+    out.appendChild(box);
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Partage choisi par la personne : rien ne part sans son geste.
+  function askRelative(text, label) {
+    var body = 'Bonjour, j’ai reçu ceci. Est-ce que tu peux regarder avant que je fasse quoi que ce soit ?\n\n' + text + '\n\n(Avis de l’outil : ' + label + ')';
+    if (navigator.share) { navigator.share({ text: body }).catch(function () {}); return; }
+    location.href = 'mailto:?subject=' + encodeURIComponent('Peux-tu vérifier ce message ?') + '&body=' + encodeURIComponent(body);
+  }
+
+  document.querySelectorAll('[data-run]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var k = btn.dataset.run;
+      if (k === 'msg') { var m = $('msg').value; render(S.analyzeMessage(m), m); }
+      if (k === 'url') { var u = $('url').value; render(S.analyzeUrl(u), u); }
+      if (k === 'call') {
+        var ans = {}, picked = [];
+        document.querySelectorAll('#p-call input[type=checkbox]').forEach(function (c) {
+          ans[c.dataset.id] = c.checked;
+          if (c.checked) picked.push('- ' + c.nextSibling.textContent);
+        });
+        render(S.analyzeCall(ans), picked.length ? 'Pendant un appel :\n' + picked.join('\n') : '');
+      }
+    });
+  });
+
+  // « Coller et vérifier » : un seul geste au lieu de coller puis cliquer.
+  document.querySelectorAll('[data-paste]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var k = btn.dataset.paste, field = $(k);
+      if (!navigator.clipboard || !navigator.clipboard.readText) { field.focus(); return; }
+      navigator.clipboard.readText().then(function (t) {
+        if (!t || !t.trim()) { field.focus(); return; }
+        field.value = t; document.querySelector('[data-run="' + k + '"]').click();
+      }).catch(function () { field.focus(); });
+    });
+  });
+
+  // Texte reçu via « Partager » (Android) : lu dans le cache local puis effacé.
+  function showTab(k) { $('t-' + k).click(); }
+  function runShared(d) {
+    var text = [d.title, d.text].filter(Boolean).join('\n').trim();
+    var url = String(d.url || '').trim();
+    if (text) {
+      showTab('msg'); $('msg').value = [text, url && text.indexOf(url) === -1 ? url : ''].filter(Boolean).join('\n');
+      document.querySelector('[data-run="msg"]').click();
+    } else if (url) {
+      showTab('url'); $('url').value = url; document.querySelector('[data-run="url"]').click();
+    }
+  }
+  if (/[?&]partage=1/.test(location.search) && window.caches) {
+    caches.open('anti-arnaque-partage').then(function (box) {
+      return box.match('./partage-recu').then(function (r) {
+        if (!r) return;
+        return r.json().then(function (d) { box.delete('./partage-recu'); runShared(d); });
+      });
+    }).catch(function () {});
+    history.replaceState(null, '', location.pathname);
+  }
+
+  // Hors ligne une fois installé (fonctionne seulement en https ou localhost).
+  if ('serviceWorker' in navigator && /^https:|^http:\/\/localhost/.test(location.href)) {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  }
+})();
+</script>
+</body>
+</html>

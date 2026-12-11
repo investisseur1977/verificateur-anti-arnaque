@@ -1,0 +1,4 @@
+# Clés privées : jamais dans le dépôt
+*.jwk
+*.pem
+*.key
