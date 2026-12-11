@@ -4,6 +4,7 @@ Complément Outlook : un volet « Pas Dupe » à droite du mail (verdict, piège
 L'analyse se fait sur votre ordinateur. Le contenu du mail n'est envoyé nulle part. Seul le fichier public `regles.json` est téléchargé.
 
 **Limites à connaître**
+- Demande un Outlook récent (Microsoft 365, Office 2019/2021/2024 ou nouvel Outlook) : le volet épinglable et la barre d'information n'existent pas dans Outlook 2013, et Microsoft ne met plus à jour Office 2013 (fin de support en avril 2023, à confirmer sur le site de Microsoft).
 - La barre au-dessus du mail n'apparaît que si le volet est ouvert. Épinglez-le (icône punaise du volet) pour qu'il reste ouvert d'un mail à l'autre. Volet fermé = pas de protection.
 - Pas de surlignage dans le texte du mail ni de bulle au survol des liens : Outlook ne le permet pas.
 - Non testé dans un vrai Outlook à ce jour (testé avec un Outlook simulé seulement).
