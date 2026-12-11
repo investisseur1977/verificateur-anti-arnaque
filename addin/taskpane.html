@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pas Dupe</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.45 "Segoe UI",system-ui,Arial,sans-serif;color:#1f2937;background:#fafbfc}
+  header{background:#0f2d52;color:#fff;padding:10px 14px;font-weight:700}
+  main{padding:12px 14px 20px}
+  .word{font-size:28px;font-weight:800;margin:4px 0 0}
+  .num{font-size:15px;color:#6b7280}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+  .chip{font-size:15px;border:1px solid #cbd5e1;border-radius:20px;padding:2px 11px;background:#fff}
+  .bars{margin:12px 0 4px}.row{margin:8px 0}.lab{display:flex;justify-content:space-between;font-size:15px}
+  .bar{height:9px;border-radius:6px;background:#e5e7eb;overflow:hidden;margin-top:3px}.bar i{display:block;height:100%;border-radius:6px}
+  .cumul{font-size:15px;font-weight:600;color:#374151;margin:2px 0 10px}
+  h3{font-size:17px;margin:16px 0 6px}
+  ul,ol{margin:6px 0;padding-left:22px}li{margin:4px 0}
+  .lk b{word-break:break-all}
+  details.lesson{border:1px solid #c7d2fe;background:#eef2ff;border-radius:10px;padding:8px 10px;margin:8px 0}
+  details.lesson summary{font-weight:700;cursor:pointer;color:#1e3a8a}
+  .gl{border-bottom:1px dotted #6b7280;cursor:help}
+  button{font:inherit;cursor:pointer;border-radius:9px;padding:9px 14px;border:1px solid #94a3b8;background:#fff;color:#1f2937;font-weight:600;margin:6px 6px 0 0}
+  button.main{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+  .note{color:#6b7280;font-size:15px;margin-top:14px}
+  .empty{color:#6b7280;padding:20px 4px}
+  .ok{background:#e8f6ee;border:1px solid #1f7a4a;border-radius:10px;padding:8px 12px}
+</style>
+</head>
+<body>
+<header>🛡 Pas Dupe</header>
+<main id="app"><div class="empty">Ouvrez un mail pour le vérifier.</div></main>
+<script src="engine.js"></script>
+<script src="scam-checks.js"></script>
+<script src="analyse.js"></script>
+<script src="lecons.js"></script>
+<script src="taskpane.js"></script>
+</body>
+</html>
