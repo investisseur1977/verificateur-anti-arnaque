@@ -165,7 +165,9 @@ async function signatureTests() {
   };
   for (const [n, v] of Object.entries(res)) check(n, () => assert.ok(v));
 }
-signatureTests().catch(e => check('tests de signature', () => { throw e; })).then(() => {
+check('clé publique de signature : point valide, sans partie privée', () => { const k = S._internals.RULES_PUBLIC_KEY; assert.ok(k && k.kty === 'EC' && k.crv === 'P-256' && !k.d); });
+async function cleValide() { const { subtle } = require('crypto').webcrypto; const k = S._internals.RULES_PUBLIC_KEY; await subtle.importKey('jwk', { kty: 'EC', crv: 'P-256', x: k.x, y: k.y, ext: true }, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']); }
+cleValide().catch(e => check('clé publique importable', () => { throw e; })).then(() => signatureTests()).catch(e => check('tests de signature', () => { throw e; })).then(() => {
   console.log(`${pass} réussis, ${fail} échoués`);
   process.exit(fail ? 1 : 0);
 });

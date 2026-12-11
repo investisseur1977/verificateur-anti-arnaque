@@ -437,8 +437,8 @@
 
   // ---------- Signature des listes téléchargées ----------
   // Les listes publiées sont signées (ECDSA P-256, SHA-256) avec une clé privée gardée sur l'ordinateur de l'auteur.
-  // Seule la clé PUBLIQUE est écrite ici. Tant qu'elle est vide, aucune liste téléchargée n'est acceptée.
-  var RULES_PUBLIC_KEY = null; // { kty: 'EC', crv: 'P-256', x: '…', y: '…' } : à coller après « node outils/signer-regles.js cle »
+  // Seule la clé PUBLIQUE est écrite ici. Sans clé, aucune liste téléchargée n'est acceptée.
+  var RULES_PUBLIC_KEY = { kty: "EC", crv: "P-256", x: "8xX31pBiNyhhg22iO89R-cGKVqValmu1OD_WhcllRDc", y: "SGRCBtAx2r5HZxhedL3tJ57t8H5938BD7kpoRu6PPHM" }; // { kty: 'EC', crv: 'P-256', x: '…', y: '…' } : à coller après « node outils/signer-regles.js cle »
   // Forme canonique : JSON sans le champ « signature », clés triées à tous les niveaux.
   function canonicalRules(v) {
     if (Array.isArray(v)) return '[' + v.map(canonicalRules).join(',') + ']';
@@ -471,7 +471,7 @@
     analyzeUrl: analyzeUrl, analyzeMessage: analyzeMessage, analyzeCall: analyzeCall, actionsFor: actionsFor,
     CALL_QUESTIONS: CALL_QUESTIONS.map(function (q) { return { id: q.id, q: q.q, critical: !!q.crit }; }),
     CALL_CONTEXT: CALL_CONTEXT.map(function (c) { return { id: c.id, q: c.q }; }),
-    _internals: { registrable: registrable, parseUrl: parseUrl, BRANDS: BRANDS, norm: norm, looksRandom: looksRandom, onFreeHosting: onFreeHosting, tamperedText: tamperedText }
+    _internals: { registrable: registrable, parseUrl: parseUrl, BRANDS: BRANDS, norm: norm, looksRandom: looksRandom, RULES_PUBLIC_KEY: RULES_PUBLIC_KEY, onFreeHosting: onFreeHosting, tamperedText: tamperedText }
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.MSScam = api;
